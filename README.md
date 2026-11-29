@@ -22,7 +22,7 @@ To see which voice was chosen, run `tinkerVoices()` in the browser console.
 
 ## What's next
 
-Next up: guess the path, a film strip of each run, and a sticker book. The full plan is in [docs/roadmap.md](docs/roadmap.md).
+Version 1.0 (100 levels in ten rooms) is with Apple for review. Next up is version 2, with 100 new levels and recorded voices: [docs/v2.md](docs/v2.md). The full history is in [docs/roadmap.md](docs/roadmap.md).
 
 ## Run it
 

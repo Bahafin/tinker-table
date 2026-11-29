@@ -350,4 +350,4 @@ Plus the **toy box**: every part except the goal-only star and cheese, unlimited
 
 **Done in Milestone 4:** hints, the puzzle maker with share links, rooms on the map.
 
-**Next:** see [roadmap.md](roadmap.md). Milestone 5 is guess the path, the film strip and the sticker book.
+**Next:** version 2, see [v2.md](v2.md). The history is in [roadmap.md](roadmap.md).

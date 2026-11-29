@@ -77,7 +77,7 @@ US$2.99 / CA$3.99 in launch week, then US$3.99 / CA$4.99 (Canada set by hand), p
 - [ ] Playtest on a real iPad and an Android device: all ten rooms, the toy box, the puzzle maker, the sticker book, sharing a puzzle, the PIN, the lock-to-app guide.
 - [x] **Claude:** version 1.0 everywhere (matches App Store Connect), a final check that nothing in the app talks to the internet except shared links and the grown-ups' links (the only fetch is the bundled voice clips), and every test passing (25 November 2026).
 - [ ] **Switch the website to the taster** on the day pre-orders open (see "The web taster" in [roadmap.md](roadmap.md)): GitHub › the repository › Settings › Secrets and variables › Actions › Variables › `WEB_EDITION` = `taster`, then re-run "Deploy to GitHub Pages". Either of us can do it; deleting the variable switches back.
-- [ ] **You:** submit for review. Apple usually takes 1–3 days; Kids apps get a closer look. Google's first review of a new account can take up to a week.
+- [ ] **You:** submit build 27 (or later) for review as version 1.0, with the screenshots and videos from `store/app-store-upload/` (sticker book screenshot and both videos retaken 29 November 2026 for the new sticker book). Apple usually takes 1–3 days; Kids apps get a closer look. Google's first review of a new account can take up to a week. Next version: [v2.md](v2.md).
 
 ## Costs, all in
 - Apple $99 a year, Google $25 once, domain about $15 a year.

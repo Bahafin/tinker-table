@@ -193,6 +193,13 @@ With a real finger, before wrapping: the Music room, the toy box tabs and arrows
 - Apple's age questions and the Kids section rules (parental gate, no third-party analytics or ads).
 - Costs: $99 a year for Apple, $25 once for Google, about $15 a year for the domain.
 
+## Version 1.0 (submitted to Apple, 29 November 2026)
+- TestFlight build 27 is the 1.0 candidate: 100 levels in ten rooms, the toy box, the puzzle maker with starter machines, the sticker book (a stop on the front page since 29 November, like the toy box and puzzle maker), the grown-ups' corner with the PIN and play timer, and the recorded voice, which plays even on silent.
+- If Apple approves it, it is released. Android follows once there's a device to test on and the closed test is done.
+
+## Version 2
+The plan, with 100 new levels in ten new rooms, the puzzle maker recording its own goal and the parent's recorded voice: [v2.md](v2.md). The "Later" list below is folded into it.
+
 ## Later
 - **The parent's recorded voice:**
   - A parent records each level's line, behind the grown-ups' gate.
