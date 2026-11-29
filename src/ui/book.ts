@@ -48,10 +48,21 @@ export function looseStickers(done: Set<string>) {
 }
 
 const cache = new Map<string, string>();
-/** A die-cut sticker picture: the part in its room's look, with a white border round it. */
+const art_ = new Map<string, HTMLCanvasElement>();
+/** A sticker as a picture file, for the page and the strip. */
 function stickerImage(index: number): string {
   const level = LEVELS[index];
   const hit = cache.get(level.id);
+  if (hit) return hit;
+  const url = stickerCanvas(index).toDataURL();
+  cache.set(level.id, url);
+  return url;
+}
+
+/** A die-cut sticker picture: the part in its room's look, with a white border round it. */
+export function stickerCanvas(index: number): HTMLCanvasElement {
+  const level = LEVELS[index];
+  const hit = art_.get(level.id);
   if (hit) return hit;
   const S = 160, B = 7;
   const art = document.createElement('canvas');
@@ -85,9 +96,8 @@ function stickerImage(index: number): string {
   o.fillRect(0, 0, S, S);
   o.globalCompositeOperation = 'source-over';
   o.drawImage(art, 0, 0);
-  const url = out.toDataURL();
-  cache.set(level.id, url);
-  return url;
+  art_.set(level.id, out);
+  return out;
 }
 
 /** The room whose stickers the strip shows (-1: pick one when the book opens). */

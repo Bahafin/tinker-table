@@ -7,7 +7,7 @@ import { MAKER_SAY } from './maker-say';
 
 export const SLEEPY_VOICE = 'Bumpity is sleepy. Time for a rest. Night night!';
 /** The map's stops that aren't rooms (main.ts, showMap). */
-export const EXTRA_STOPS = ['Toy box', 'Puzzle maker'];
+export const EXTRA_STOPS = ['Toy box', 'Puzzle maker', 'Sticker book'];
 
 export function voiceLines(): string[] {
   const lines = [

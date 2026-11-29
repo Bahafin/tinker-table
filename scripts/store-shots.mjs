@@ -90,8 +90,8 @@ const SHOTS = {
   },
   // 5. The sticker book.
   stickers: async (page) => {
-    await page.click('#btn-book');
-    await wait(1200);
+    await openRoom(page, 'Sticker book');
+    await wait(800);
   },
   // 6. The toy box: free building, with parts from every room.
   toybox: async (page) => {

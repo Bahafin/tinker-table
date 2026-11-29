@@ -116,7 +116,8 @@ async function story(page) {
   await wait(300);
   await page.click('[aria-label="Back to the rooms"]');
   await wait(500);
-  await page.click('#btn-book');
+  await tapRoomName(page, 'Sticker book');
+  await page.click('.stop.here .room-tile');
   await wait(2200);
   mark('end');
 }

@@ -15,7 +15,7 @@ import { decodeLevel, decodeToy, encodeLevel, encodeToy, MADE_VOICE, SHARED_VOIC
 import { Share } from '@capacitor/share';
 import { gameAddress, NATIVE, PLATFORM } from './platform';
 import { ScreenLock } from './app-lock';
-import { BOOK_KEY, looseStickers, renderBook } from './ui/book';
+import { BOOK_KEY, loadBook, looseStickers, renderBook, stickerCanvas } from './ui/book';
 import { Pin } from './ui/pin';
 import { askGrownup, askPin, newPin } from './ui/pinpad';
 import { LIMITS, PlayTimer } from './ui/timer';
@@ -67,6 +67,11 @@ const MAKER_PAPER = '#fbf2dc';
 
 /** The toy box's picture: an open box with a ball and a star popping out. */
 const TOY_ICON = '<path d="M8 22h32l-3 18H11z" class="accent"/><path d="M8 22l-3-7 13 2M40 22l3-7-13 2"/><circle cx="20" cy="15" r="5" class="pink"/><path d="M31 6l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" class="petal" stroke-width="2"/>';
+
+/** The sticker book's picture: an open book with a sticker on each page. */
+const BOOK_ICON = '<path d="M7 11c6-2 12-1 17 3v26c-5-4-11-5-17-3z" style="fill:#fff"/><path d="M41 11c-6-2-12-1-17 3v26c5-4 11-5 17-3z" style="fill:#fff"/><circle cx="15" cy="22" r="4.5" class="pink" stroke-width="2.5"/><path d="M33 16l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" class="petal" stroke-width="2"/>';
+const BOOK_ACCENT = '#e0708f';
+const BOOK_PAPER = '#fcecf0';
 
 function roomBanner(room: Room): HTMLElement {
   const el = document.createElement('div');
@@ -192,8 +197,6 @@ function showMap() {
   box.className = mapRoom ? 'in-room' : 'rooms';
   box.style.width = '';
   $('map').classList.toggle('in-room', !!mapRoom);
-  // A little dot on the book when there are stickers waiting to be stuck in.
-  $('btn-book').querySelector('.new')!.classList.toggle('hidden', !looseStickers(loadDone()));
   if (!mapRoom) showRooms(box);
   else if (mapRoom === 'toybox' || mapRoom === 'maker') showToyRoom(box, mapRoom);
   else showRoom(box, ROOMS.find((r) => r.id === mapRoom)!);
@@ -205,6 +208,7 @@ function showMap() {
 }
 
 function openRoom(id: string | null) {
+  if (id === 'book') { showBook(); return; }
   mapRoom = id;
   showMap();
 }
@@ -271,6 +275,9 @@ function showRooms(box: HTMLElement) {
   if (loadToys().length) toy.insertAdjacentHTML('beforeend', SAVED_BADGE);
   const maker = addStop('maker', EXTRA_STOPS[1], MAKER_ACCENT, MAKER_PAPER, '#fdf8ec', makerScene(), MAKER_ICON);
   if (loadMine().length) maker.insertAdjacentHTML('beforeend', MADE_BADGE);
+  const book = addStop('book', EXTRA_STOPS[2], BOOK_ACCENT, BOOK_PAPER, '#fdf5f7', bookScene(), BOOK_ICON);
+  // A dot when there are stickers waiting to be stuck in.
+  if (looseStickers(done)) book.insertAdjacentHTML('beforeend', '<span class="new-dot"></span>');
 
   const prev = document.createElement('button');
   prev.className = 'icon path-arrow prev';
@@ -379,6 +386,36 @@ function makerScene(): HTMLCanvasElement {
   ctx.lineWidth = 0.14 * s;
   ctx.strokeStyle = MAKER_ACCENT;
   ctx.beginPath(); ctx.moveTo(4.4 * s, 3.4 * s); ctx.quadraticCurveTo(9 * s, 1 * s, 12.4 * s, 6 * s); ctx.stroke();
+  return c;
+}
+
+/** The sticker book's front-page picture: its page, with the stickers stuck on it so far. */
+function bookScene(): HTMLCanvasElement {
+  const c = document.createElement('canvas');
+  const s = THUMB_PX;
+  const W = (c.width = WORLD_W * s);
+  const H = (c.height = WORLD_H * s);
+  const ctx = c.getContext('2d')!;
+  ctx.scale(s, s);
+  drawTable(ctx, WORLD_W, WORLD_H, '#fffaf0');
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const done = loadDone();
+  const book = loadBook();
+  let stuck: [number, number, number, number][] = [];
+  LEVELS.forEach((l, i) => { const p = book[l.id]; if (done.has(l.id) && p) stuck.push([i, p[0], p[1], p[2]]); });
+  // An empty book shows faint stickers still to earn, so the picture says what the book is for.
+  const ghost = !stuck.length;
+  if (ghost) stuck = ROOMS.slice(0, 5).map((r, k) => [r.first + 9, 0.16 + k * 0.17, k % 2 ? 0.66 : 0.36, k % 2 ? 8 : -8]);
+  const size = W * 0.15;
+  ctx.globalAlpha = ghost ? 0.35 : 1;
+  for (const [i, x, y, tilt] of stuck) {
+    ctx.save();
+    ctx.translate(x * W, y * H);
+    ctx.rotate((tilt * Math.PI) / 180);
+    ctx.drawImage(stickerCanvas(i), -size / 2, -size / 2, size, size);
+    ctx.restore();
+  }
+  ctx.globalAlpha = 1;
   return c;
 }
 
@@ -885,6 +922,21 @@ async function sharePuzzle(code: string, btn: HTMLButtonElement) {
 
 // ---------- sticker book ----------
 function showBook() {
+  const banner = $('book-banner');
+  if (!banner.childElementCount) {
+    banner.style.setProperty('--accent', BOOK_ACCENT);
+    banner.style.setProperty('--paper', BOOK_PAPER);
+    banner.innerHTML = `<span class="tape"></span><svg viewBox="0 0 48 48" aria-hidden="true">${BOOK_ICON}</svg>`;
+    banner.append(nameTag(EXTRA_STOPS[2], BOOK_ACCENT));
+    banner.insertAdjacentHTML('beforeend', '<span class="tape"></span>');
+    const back = document.createElement('button');
+    back.className = 'icon back';
+    back.setAttribute('aria-label', 'Back to the rooms');
+    back.id = 'btn-book-close'; // Android's back button looks for it (app-shell.ts)
+    back.innerHTML = BACK_ICON;
+    back.onclick = hideBook;
+    banner.prepend(back);
+  }
   $('map').classList.add('hidden');
   $('book').classList.remove('hidden');
   renderBook($('book-page'), $('book-strip'), loadDone(), true);
@@ -1165,8 +1217,6 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 if (timer.asleep) goToSleep(true);
 syncGuButton();
 $('btn-gu-close').onclick = hideGrownups;
-$('btn-book').onclick = showBook;
-$('btn-book-close').onclick = hideBook;
 $('btn-home').onclick = showMap;
 $('btn-home2').onclick = showMap;
 $('btn-goal').onclick = () => game && speak(voice);
