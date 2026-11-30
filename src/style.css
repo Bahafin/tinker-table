@@ -203,8 +203,11 @@ svg .fill { fill: currentColor; stroke: none; }
   #book .room-banner > svg { width: 40px; height: 40px; padding: 3px; border-width: 3px; }
   #book .room-banner .icon { width: 44px; height: 44px; border-radius: 14px; }
   #book .room-banner .room-name { font-size: 18px; padding: 2px 14px 0; border-bottom-width: 4px; }
-  #book .book-page { margin-top: 4px; width: min(100% - 32px, (100dvh - 205px) * 1.6); max-height: calc(100dvh - 205px); }
-  #book .book-strip { min-height: 100px; padding-block: 6px calc(env(safe-area-inset-bottom) + 6px); }
+  #book .book-page { margin-top: 4px; width: min(100% - 32px, (100dvh - 195px) * 1.6); max-height: calc(100dvh - 195px); }
+  #book .book-strip { padding-block: 4px calc(env(safe-area-inset-bottom) + 4px); gap: 4px; }
+  #book .book-shelf { min-height: 76px; }
+  #book .book-shelf .stk { width: 54px; height: 54px; }
+  #book .book-tab { width: 30px; height: 30px; }
   /* PIN pad side by side: the words on the left, the keys on the right, so it fits the height. */
   .pinpad-wrap .pinpad { width: min(640px, 100%); display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; align-items: center; padding: 16px 72px 16px 18px; }
   .pinpad-wrap .pinpad > :not(.pin-keys):not(.pin-close) { grid-column: 1; }
@@ -735,20 +738,20 @@ a.text-btn { display: inline-block; text-decoration: none; }
   outline-offset: -14px;
   touch-action: none;
 }
-/* Under the page: a tab for each room, then that room's stickers, one of each kind with dots. */
+/* Under the page, like the toy box tray: a row of room tabs, then that room's stickers, one of each kind with dots. */
 .book-strip {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 8px;
   align-self: stretch;
-  padding: 12px 16px calc(env(safe-area-inset-bottom) + 12px);
-  min-height: 132px;
+  padding: 8px 12px calc(env(safe-area-inset-bottom) + 10px);
 }
-.book-tabs { display: flex; gap: 8px; flex-shrink: 0; }
+.book-tabs { display: flex; gap: 6px; flex-shrink: 0; justify-content: center; }
 .book-tab {
   position: relative;
-  width: 64px;
-  height: 64px;
+  width: 54px;
+  height: 54px;
   padding: 4px;
   border-radius: 50%;
   border: 3px solid var(--accent);
@@ -770,26 +773,21 @@ a.text-btn { display: inline-block; text-decoration: none; }
   border: 3px solid #fff;
 }
 .book-shelf {
-  flex: 1;
   display: flex;
   gap: 14px;
+  justify-content: center;
+  align-self: stretch;
   overflow-x: auto;
   padding: 6px 4px;
+  min-height: 118px;
   touch-action: pan-x;
 }
 .book-shelf .stack { display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0; }
+.book-shelf .stack.locked .stk { opacity: 0.22; filter: grayscale(1); cursor: default; }
 .book-shelf .stack.used .stk { opacity: 0.35; filter: grayscale(0.6); cursor: default; }
 .book-shelf .dots { display: flex; gap: 5px; }
 .book-shelf .dots i { width: 12px; height: 12px; border-radius: 50%; border: 2.5px solid var(--accent); background: #fff; }
 .book-shelf .dots i.on { background: var(--accent); }
-.book-shelf.empty::before {
-  content: "";
-  margin: auto;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  border: 4px dashed rgba(60, 45, 30, 0.2);
-}
 .stk {
   width: 96px;
   height: 96px;
@@ -813,9 +811,8 @@ a.text-btn { display: inline-block; text-decoration: none; }
   pointer-events: none;
 }
 @media (max-width: 760px) {
-  .book-strip { flex-direction: column; align-items: stretch; gap: 10px; }
-  .book-tabs { justify-content: center; }
-  .book-tab { width: 50px; height: 50px; }
+  .book-tab { width: 34px; height: 34px; padding: 2px; }
+  .book-tab.on { border-width: 4px; }
 }
 @media (max-width: 700px) {
   .stk { width: 72px; height: 72px; }

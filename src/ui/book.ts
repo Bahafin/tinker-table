@@ -4,6 +4,7 @@
 import { LEVELS, ROOM_PART, ROOMS, roomOf } from '../levels';
 import type { Level, PartKind } from '../sim/types';
 import { setSkin } from '../render/draw';
+import { ALL_PARTS } from '../sim/parts';
 import { drawIcon } from './game';
 import { sfx } from './audio';
 
@@ -125,27 +126,31 @@ export function renderBook(page: HTMLElement, strip: HTMLElement, done: Set<stri
     page.append(el);
     el.addEventListener('pointerdown', (e) => drag(e, el, level.id, page, strip, done));
   });
-  // Each room's stickers, grouped by kind.
+  // Each room's stickers, grouped by kind and in the toy box tray's order. Every kind a room
+  // can give is shown, like the tray shows every part: the ones not earned yet are faded.
   const groups = ROOMS.map((room) => {
     const byKind = new Map<PartKind, number[]>();
     for (let i = room.first; i < room.first + room.count; i++) {
-      if (!done.has(LEVELS[i].id)) continue;
       const k = stickerKind(LEVELS[i]);
       byKind.set(k, [...(byKind.get(k) ?? []), i]);
     }
-    return [...byKind.values()];
+    return [...byKind.entries()]
+      .sort((x, y) => ALL_PARTS.indexOf(x[0]) - ALL_PARTS.indexOf(y[0]))
+      .map(([, list]) => list);
   });
-  const loose = (g: number[]) => g.filter((i) => !book[LEVELS[i].id]);
+  const earned = (g: number[]) => g.filter((i) => done.has(LEVELS[i].id));
+  const anyEarned = (r: number) => groups[r].some((g) => earned(g).length);
+  const loose = (g: number[]) => earned(g).filter((i) => !book[LEVELS[i].id]);
   const hasLoose = (r: number) => groups[r].some((g) => loose(g).length);
   if (opening || tab < 0) {
     tab = groups.findIndex((_, r) => hasLoose(r));
-    if (tab < 0) tab = Math.max(0, groups.findIndex((g) => g.length));
+    if (tab < 0) tab = Math.max(0, groups.findIndex((_, r) => anyEarned(r)));
   }
   const tabs = document.createElement('div');
   tabs.className = 'book-tabs';
   ROOMS.forEach((room, r) => {
     const b = document.createElement('button');
-    b.className = 'book-tab' + (r === tab ? ' on' : '') + (groups[r].length ? '' : ' none');
+    b.className = 'book-tab' + (r === tab ? ' on' : '') + (anyEarned(r) ? '' : ' none');
     b.setAttribute('aria-label', room.name);
     b.style.setProperty('--accent', room.accent);
     b.style.setProperty('--paper', room.paper);
@@ -158,15 +163,16 @@ export function renderBook(page: HTMLElement, strip: HTMLElement, done: Set<stri
   shelf.className = 'book-shelf';
   shelf.style.setProperty('--accent', ROOMS[tab].accent);
   for (const g of groups[tab]) {
+    const got = earned(g);
     const left = loose(g);
     const stack = document.createElement('div');
-    stack.className = 'stack' + (left.length ? '' : ' used');
+    stack.className = 'stack' + (!got.length ? ' locked' : left.length ? '' : ' used');
     const el = sticker(g[0]);
     stack.append(el);
     const dots = document.createElement('span');
     dots.className = 'dots';
     // Filled dots first: the ones still to stick.
-    for (const i of [...left, ...g.filter((k) => !left.includes(k))]) {
+    for (const i of [...left, ...got.filter((k) => !left.includes(k))]) {
       const d = document.createElement('i');
       if (left.includes(i)) d.className = 'on';
       dots.append(d);
@@ -176,7 +182,6 @@ export function renderBook(page: HTMLElement, strip: HTMLElement, done: Set<stri
     else el.addEventListener('pointerdown', () => sfx.nope());
     shelf.append(stack);
   }
-  shelf.classList.toggle('empty', !groups[tab].length);
   strip.append(tabs, shelf);
 }
 
