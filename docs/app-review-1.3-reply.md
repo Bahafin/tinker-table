@@ -22,7 +22,7 @@ No. It collects no user data and no device data for any purpose, and it does not
 
 The only third-party components in the app are open-source libraries that run on the device with no network access: the planck.js physics engine, and Apple's own and Capacitor's open-source plugins that give the app a full-screen window, local storage of progress, the orientation lock, the splash screen, the device's built-in text-to-speech, and the system share sheet. None of them sends any data anywhere.
 
-**Parental gates and outside links.** Anything that leaves the game is behind a grown-ups' gate, a PIN the parent sets (or, before one is set, a spoken sum a young child can't do):
+**Parental gates and outside links.** Anything that leaves the game is behind a grown-ups' gate, a PIN the parent sets (or, before one is set, a multiplication sum written in words (for example "seven times eight") that a young child can't read or work out):
 - the grown-ups' corner (talk cards, settings, the privacy policy link);
 - sharing a puzzle the child made, which opens the system share sheet. The shared link contains only the puzzle's layout (parts and positions), nothing about the child or the device, and it is created only when a parent chooses to share.
 
@@ -32,10 +32,9 @@ Please let us know if you need anything else, or a demo of the grown-ups' gate.
 
 ---
 
-## Before sending, check three things (owner)
-1. **Wording of the gate:** the reply says the sum before a PIN is set is "spoken". Confirm that in the app (the first-launch card and the grown-ups' button). If it is a written sum in words, change "a spoken sum" to "a sum".
-2. **The privacy label in App Store Connect:** open App Privacy and make sure it still says "Data Not Collected" with no tracking.
-3. **Kids Category age band:** it must be set to 5 and under, 6 to 8, or 9 to 11, and match the store listing (5 to 8).
+## Before sending, check two things (owner)
+1. **The privacy label in App Store Connect:** open App Privacy and make sure it still says "Data Not Collected" with no tracking.
+2. **Kids Category age band:** it must be set to 5 and under, 6 to 8, or 9 to 11, and match the store listing (5 to 8).
 
 ## Things found while writing this (not blocking)
 - The iOS project has no **privacy manifest** (`PrivacyInfo.xcprivacy`). Apple expects one for apps that use certain system APIs (the local storage plugin uses UserDefaults). It was not part of this rejection. If Apple asks next, add one declaring no tracking, no collected data, and the UserDefaults reason (CA92.1). It is small and goes into 1.0.1.

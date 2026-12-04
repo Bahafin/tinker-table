@@ -47,6 +47,8 @@
       }
       .play:active { transform: translateY(3px); box-shadow: 0 1px 0 #a85f17; }
       .soon { margin: 14px 0 0; color: var(--soft); font-size: 16px; }
+      .notify a.btn { display: inline-block; margin: 6px 8px 6px 0; padding: 10px 20px; border-radius: 999px; background: var(--ink); color: var(--card); text-decoration: none; font-weight: 800; }
+      .notify small { display: block; color: var(--soft); font-size: 15px; margin-top: 8px; }
       .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin: 40px 0; }
       figure { margin: 0; background: #fff; padding: 8px 8px 10px; border-radius: 6px; box-shadow: 0 4px 12px rgba(80,55,30,.18); }
       figure:nth-child(odd) { transform: rotate(-1deg); }
@@ -75,7 +77,7 @@
         <p class="tagline">Calm chain-reaction puzzles for 5 to 8 year olds</p>
         <p class="promise">Pay once. No ads, no purchases, no data collected. Ever.</p>
         <a class="play" href="play/">Play in your browser</a>
-        <p class="soon">Coming soon for iPad, iPhone and Android.</p>
+        <p class="soon">Coming soon for iPad and iPhone. Android to follow.</p>
       </header>
 
       <div class="shots">
@@ -84,6 +86,17 @@
         <figure><img src="shots/build.jpg" alt="A rocket machine being built in the Space room" width="1280" height="720" loading="lazy" /><figcaption>No score, no timer, no game over.</figcaption></figure>
         <figure><img src="shots/toybox.jpg" alt="The toy box, with every part to build with" width="1280" height="720" loading="lazy" /><figcaption>A toy box to build anything.</figcaption></figure>
       </div>
+
+      <!-- DRAFT waitlist (see docs/marketing/waitlist-page.md). Live as a plain email link: no form, no tracking,
+           nothing added to the game. To use a real sign-up form later, replace the two links with the form's own
+           embed and keep the consent sentence under it. -->
+      <section class="card notify" id="notify">
+        <h2>Be the first to know</h2>
+        <p>One short email when Bumpity is out, and a rare note after that when something new arrives. Nothing else, and never anything aimed at children.</p>
+        <a class="btn" href="mailto:support@bumpity.app?subject=Tell%20me%20when%20Bumpity%20is%20out%20(iPad%20or%20iPhone)&amp;body=Yes%2C%20please%20email%20me%20when%20Bumpity%20is%20out.">Tell me when it is out (iPad or iPhone)</a>
+        <a class="btn" href="mailto:support@bumpity.app?subject=Tell%20me%20when%20Bumpity%20is%20out%20on%20Android&amp;body=Yes%2C%20please%20email%20me%20when%20Bumpity%20is%20out%20on%20Android.">Android, please</a>
+        <small>Sending the email means you agree to hear from us this way. Reply "stop" at any time and we delete your address. We use it for nothing else.</small>
+      </section>
 
       <section class="card">
         <h2>What it is</h2>
